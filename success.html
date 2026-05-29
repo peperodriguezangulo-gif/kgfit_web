@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Pago completado! — KG Fit Osuna</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background: #0D0B07;
+  color: #fff;
+  font-family: 'Barlow', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+.card {
+  background: #131008;
+  border: 1px solid rgba(201,149,42,0.25);
+  border-radius: 6px;
+  max-width: 520px;
+  width: 100%;
+  padding: 3rem 2.5rem;
+  text-align: center;
+}
+.logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+}
+.logo span { color: #DCAB30; }
+.check {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(201,149,42,0.12);
+  border: 2px solid #DCAB30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  margin: 0 auto 1.5rem;
+}
+h1 {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 900;
+  font-size: 1.8rem;
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+  line-height: 1.1;
+}
+h1 em { color: #DCAB30; font-style: normal; }
+p {
+  color: rgba(255,255,255,0.55);
+  font-size: 0.92rem;
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+.detalle {
+  background: rgba(201,149,42,0.06);
+  border: 1px solid rgba(201,149,42,0.15);
+  border-radius: 4px;
+  padding: 1.2rem;
+  margin: 1.5rem 0;
+  text-align: left;
+}
+.detalle-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.detalle-row:last-child { border-bottom: none; }
+.detalle-row span:first-child {
+  color: rgba(255,255,255,0.4);
+  font-size: 0.78rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.detalle-row span:last-child { color: #fff; font-weight: 600; }
+.btn {
+  display: inline-block;
+  background: #DCAB30;
+  color: #0D0B07;
+  padding: 0.9rem 2rem;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  margin-top: 0.5rem;
+  transition: background 0.3s;
+}
+.btn:hover { background: #F0C84A; }
+.nota {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.25);
+  margin-top: 1.5rem;
+}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo"><span>KG</span>fit</div>
+  <div class="check">✓</div>
+  <h1>¡Bienvenido a <em>KG Fit</em>!</h1>
+  <p>Tu solicitud ha sido recibida correctamente. Nuestro equipo te contactará en menos de 24 horas para completar tu alta como socio.</p>
+
+  <div class="detalle" id="detalle">
+    <div class="detalle-row">
+      <span>Estado</span>
+      <span id="d-status" style="color:#8CC8A0">✓ Pago completado</span>
+    </div>
+    <div class="detalle-row">
+      <span>Nombre</span>
+      <span id="d-nombre">—</span>
+    </div>
+    <div class="detalle-row">
+      <span>Email</span>
+      <span id="d-email">—</span>
+    </div>
+    <div class="detalle-row">
+      <span>Tarifa</span>
+      <span id="d-tarifa">—</span>
+    </div>
+    <div class="detalle-row">
+      <span>Importe</span>
+      <span id="d-importe" style="color:#DCAB30">—</span>
+    </div>
+  </div>
+
+  <p style="font-size:0.82rem">Recibirás un email de confirmación en breve. Si tienes cualquier duda llámanos al <strong style="color:#DCAB30">675 62 33 83</strong>.</p>
+
+  <a href="/" class="btn">Volver a la web</a>
+  <div class="nota">C/ Sosa Nº6, Osuna, Sevilla · @kgfitosuna</div>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const sessionId = params.get('session_id');
+
+const NOMBRES_TARIFA = {
+  'anual': 'Anual — Piscina + Gimnasio',
+  'semestral': 'Semestral — Piscina + Gimnasio',
+  'familiar': 'Familiar — Piscina + Gimnasio',
+  'trimestral': 'Trimestral — Piscina + Gimnasio',
+  'mensual-gym': 'Mensual — Solo Gimnasio',
+  'mensual-completo': 'Mensual — Piscina + Gimnasio',
+};
+
+if (sessionId) {
+  fetch(`/api/sesion/${sessionId}`)
+    .then(r => r.json())
+    .then(data => {
+      if (data.nombre) document.getElementById('d-nombre').textContent = data.nombre;
+      if (data.email)  document.getElementById('d-email').textContent = data.email;
+      if (data.tarifa) document.getElementById('d-tarifa').textContent = NOMBRES_TARIFA[data.tarifa] || data.tarifa;
+      if (data.importe) document.getElementById('d-importe').textContent = data.importe;
+    })
+    .catch(() => {});
+}
+</script>
+</body>
+</html>

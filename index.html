@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KG Fit Osuna — El Gimnasio Donde Empiezas y No Abandonas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;0,700;0,900;1,400&family=Barlow+Condensed:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --negro: #0D0B07;
+  --negro2: #131008;
+  --dorado: #C9952A;
+  --dorado-claro: #DCAB30;
+  --blanco: #FFFFFF;
+  --gris: rgba(255,255,255,0.55);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--negro);
+  color: var(--blanco);
+  font-family: 'Barlow', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.4rem 5%;
+  transition: background 0.4s;
+}
+
+nav.scrolled {
+  background: rgba(13,11,7,0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(201,149,42,0.15);
+}
+
+.logo img { height: 44px; }
+.logo-text {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  letter-spacing: 1px;
+}
+.logo-text span { color: var(--dorado); }
+
+nav ul {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+nav a {
+  color: rgba(255,255,255,0.85);
+  text-decoration: none;
+  font-family: 'Barlow', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+nav a:hover { color: var(--dorado); }
+
+.nav-pill {
+  background: var(--dorado);
+  color: var(--negro) !important;
+  padding: 0.6rem 1.6rem;
+  border-radius: 50px;
+  font-weight: 700;
+}
+
+.nav-pill:hover { background: var(--dorado-claro) !important; }
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 650px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.hero-img {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, rgba(13,11,7,0.85) 40%, rgba(13,11,7,0.2) 100%),
+    linear-gradient(to top, rgba(13,11,7,0.9) 0%, transparent 50%),
+    url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1600&q=80') center/cover no-repeat;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 5% 8rem;
+  max-width: 680px;
+}
+
+.hero-content h1 {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.8rem, 5.5vw, 5rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+  margin-bottom: 1.2rem;
+}
+
+.hero-content h1 em {
+  color: var(--dorado);
+  font-style: normal;
+}
+
+.hero-content p {
+  font-size: 1rem;
+  color: var(--gris);
+  margin-bottom: 2rem;
+  max-width: 420px;
+  line-height: 1.7;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.85rem;
+}
+
+.btn-pill {
+  display: inline-block;
+  background: var(--dorado);
+  color: var(--negro);
+  padding: 0.85rem 2rem;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.3s;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-pill:hover { background: var(--dorado-claro); transform: translateY(-2px); }
+
+.btn-pill-outline {
+  display: inline-block;
+  background: transparent;
+  color: var(--blanco);
+  padding: 0.85rem 2rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.3s;
+  border: 1.5px solid rgba(255,255,255,0.4);
+}
+
+.btn-pill-outline:hover { border-color: var(--dorado); color: var(--dorado); }
+
+/* ── SECCIÓN NOSOTROS ── */
+.nosotros {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 580px;
+  background: var(--negro2);
+}
+
+.nosotros-texto {
+  padding: 6rem 5%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.label-dorado {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--dorado);
+  margin-bottom: 1.2rem;
+}
+
+.nosotros-texto h2 {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.nosotros-texto h2 em {
+  color: var(--dorado);
+  font-style: italic;
+}
+
+.nosotros-texto p {
+  color: var(--gris);
+  line-height: 1.75;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.nosotros-lista {
+  list-style: none;
+  margin: 1.5rem 0 2rem;
+}
+
+.nosotros-lista li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.9rem;
+  color: var(--gris);
+  padding: 0.3rem 0;
+}
+
+.nosotros-lista li::before {
+  content: "●";
+  color: var(--dorado);
+  font-size: 0.5rem;
+  flex-shrink: 0;
+}
+
+.btn-video {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--blanco);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.btn-video:hover { color: var(--dorado); }
+
+.play-icon {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid rgba(255,255,255,0.4);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+}
+
+.nosotros-foto {
+  position: relative;
+  overflow: hidden;
+}
+
+.nosotros-foto-img {
+  width: 100%;
+  height: 100%;
+  background:
+    url('https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=900&q=80') center/cover no-repeat;
+  position: absolute;
+  inset: 0;
+}
+
+.nosotros-deco {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 120px;
+  background: var(--dorado);
+}
+
+.nosotros-deco2 {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 60px;
+  background: var(--dorado);
+  opacity: 0.4;
+}
+
+/* ── INSTALACIONES ── */
+.instalaciones {
+  padding: 5rem 5%;
+  background: var(--negro);
+}
+
+.instalaciones-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.instalaciones-header h2 {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.instalaciones-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  grid-template-rows: 280px 280px;
+  gap: 8px;
+}
+
+.inst-card {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.inst-card.grande { grid-row: 1 / 3; }
+
+.inst-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) brightness(0.7);
+  transition: all 0.4s;
+}
+
+.inst-card:hover img {
+  filter: grayscale(0%) brightness(0.85);
+  transform: scale(1.04);
+}
+
+.inst-label {
+  position: absolute;
+  bottom: 1.2rem;
+  left: 1.2rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--blanco);
+  text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+}
+
+/* ── POR QUÉ ── */
+.porque {
+  position: relative;
+  padding: 6rem 5%;
+  overflow: hidden;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+}
+
+.porque-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, rgba(13,11,7,0.9) 45%, rgba(13,11,7,0.5) 100%),
+    url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1400&q=80') center/cover no-repeat;
+}
+
+.porque-content {
+  position: relative;
+  z-index: 2;
+  max-width: 580px;
+}
+
+.porque-content h2 {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  text-transform: uppercase;
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+}
+
+.porque-content h2 em {
+  display: block;
+  color: var(--dorado);
+  font-style: italic;
+}
+
+.porque-lista {
+  list-style: none;
+  margin: 2rem 0 2.5rem;
+}
+
+.porque-lista li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: 0.5rem 0;
+  font-size: 0.92rem;
+  color: rgba(255,255,255,0.8);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.porque-lista li::before {
+  content: "●";
+  color: var(--dorado);
+  font-size: 0.5rem;
+  margin-top: 0.5rem;
+  flex-shrink: 0;
+}
+
+/* ── TARIFAS ── */
+.tarifas {
+  padding: 6rem 5%;
+  background: var(--negro2);
+}
+
+.tarifas-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.tarifas-header h2 {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.tarifas-header p {
+  color: var(--gris);
+  font-size: 0.9rem;
+  max-width: 500px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+.tarifas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.tarifas-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.tarifa-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 2rem 1.8rem;
+  position: relative;
+  transition: all 0.3s;
+}
+
+.tarifa-card:hover {
+  border-color: var(--dorado);
+  background: rgba(201,149,42,0.06);
+  transform: translateY(-3px);
+}
+
+.tarifa-card.destacada {
+  border-color: var(--dorado);
+  background: rgba(201,149,42,0.07);
+}
+
+.tarifa-top-badge {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  background: var(--dorado);
+  color: var(--negro);
+  text-align: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 0.3rem;
+}
+
+.tarifa-tipo {
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--dorado);
+  margin-bottom: 0.3rem;
+  margin-top: 0.5rem;
+}
+
+.tarifa-nombre {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 900;
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  margin-bottom: 1.2rem;
+}
+
+.precio-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  margin-bottom: 0.2rem;
+}
+
+.precio-int {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3.5rem;
+  color: var(--dorado);
+  line-height: 1;
+}
+
+.precio-dec {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem;
+  color: var(--dorado);
+}
+
+.precio-unit {
+  font-size: 0.78rem;
+  color: var(--gris);
+  letter-spacing: 1px;
+  margin-left: 4px;
+}
+
+.precio-sub {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.35);
+  font-style: italic;
+  margin-bottom: 0.8rem;
+}
+
+.tarifa-cond {
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 0.8rem;
+  margin-bottom: 0.8rem;
+}
+
+.tarifa-feats {
+  list-style: none;
+  margin-bottom: 1.5rem;
+}
+
+.tarifa-feats li {
+  font-size: 0.82rem;
+  color: var(--gris);
+  padding: 0.3rem 0;
+  display: flex;
+  gap: 0.6rem;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+.tarifa-feats li::before {
+  content: "✓";
+  color: var(--dorado);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.btn-tarifa {
+  display: block;
+  text-align: center;
+  width: 100%;
+  border: 1.5px solid var(--dorado);
+  color: var(--dorado);
+  padding: 0.75rem;
+  border-radius: 50px;
+  font-family: 'Barlow', sans-serif;
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  background: transparent;
+  transition: all 0.3s;
+}
+
+.btn-tarifa:hover,
+.tarifa-card.destacada .btn-tarifa {
+  background: var(--dorado);
+  color: var(--negro);
+}
+
+/* ── FAQs ── */
+.faqs {
+  padding: 6rem 5%;
+  background: var(--negro);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.faqs-wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 6rem 5%;
+  background: var(--negro);
+}
+
+.faqs h2 {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  text-transform: uppercase;
+  margin-bottom: 2.5rem;
+  line-height: 1.1;
+}
+
+.faq-item {
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.faq-q {
+  width: 100%;
+  background: none;
+  border: none;
+  color: var(--blanco);
+  text-align: left;
+  padding: 1.3rem 0;
+  font-family: 'Barlow', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  transition: color 0.2s;
+}
+
+.faq-q:hover { color: var(--dorado); }
+
+.faq-arrow {
+  font-size: 1.2rem;
+  color: var(--dorado);
+  transition: transform 0.3s;
+  flex-shrink: 0;
+}
+
+.faq-item.open .faq-arrow { transform: rotate(90deg); }
+
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+  font-size: 0.9rem;
+  color: var(--gris);
+  line-height: 1.7;
+}
+
+.faq-item.open .faq-a { max-height: 300px; }
+
+.faq-a-inner { padding-bottom: 1.2rem; }
+
+.faq-cta {
+  text-align: center;
+  margin-top: 3rem;
+}
+
+/* ── CONTACTO ── */
+.contacto {
+  padding: 6rem 5%;
+  background: var(--negro2);
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 6rem;
+  align-items: start;
+}
+
+.contacto-info h2 {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  text-transform: uppercase;
+  line-height: 1.1;
+  margin-bottom: 1.2rem;
+}
+
+.contacto-info p {
+  color: var(--gris);
+  line-height: 1.75;
+  font-size: 0.92rem;
+  margin-bottom: 2rem;
+}
+
+.datos-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.dato-row {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.dato-ico {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(201,149,42,0.3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.dato-info strong {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--dorado);
+  margin-bottom: 0.2rem;
+}
+
+.dato-info span { font-size: 0.9rem; color: var(--gris); }
+
+.form-field {
+  margin-bottom: 1rem;
+}
+
+.form-field label {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 0.5rem;
+}
+
+.form-field input,
+.form-field textarea,
+.form-field select {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--blanco);
+  padding: 0.85rem 1.1rem;
+  font-family: 'Barlow', sans-serif;
+  font-size: 0.92rem;
+  border-radius: 4px;
+  transition: border-color 0.3s;
+  appearance: none;
+}
+
+.form-field input:focus,
+.form-field textarea:focus,
+.form-field select:focus {
+  outline: none;
+  border-color: var(--dorado);
+}
+
+.form-field textarea { min-height: 110px; resize: vertical; }
+
+/* ── FOOTER ── */
+footer {
+  background: #080603;
+  padding: 2.5rem 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  border-top: 1px solid rgba(201,149,42,0.12);
+}
+
+.footer-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+}
+.footer-logo span { color: var(--dorado); }
+
+.footer-links {
+  display: flex;
+  gap: 1.8rem;
+  list-style: none;
+}
+
+.footer-links a {
+  color: rgba(255,255,255,0.35);
+  text-decoration: none;
+  font-size: 0.82rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover { color: var(--dorado); }
+
+.footer-social { display: flex; gap: 1rem; }
+
+.social-ico {
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.5);
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.social-ico:hover { border-color: var(--dorado); color: var(--dorado); }
+
+.footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.2); }
+
+/* ── MODAL ── */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.88);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal-overlay.active { display: flex; }
+
+.modal {
+  background: var(--negro2);
+  border: 1px solid rgba(201,149,42,0.25);
+  max-width: 500px;
+  width: 100%;
+  padding: 2.5rem;
+  position: relative;
+  max-height: 92vh;
+  overflow-y: auto;
+  border-radius: 4px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem; right: 1rem;
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.4);
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.modal-close:hover { color: var(--blanco); }
+
+.modal h2 {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 900;
+  font-size: 1.8rem;
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+}
+
+.modal-selected {
+  background: rgba(201,149,42,0.08);
+  border: 1px solid rgba(201,149,42,0.2);
+  padding: 1rem 1.3rem;
+  margin: 1.3rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 4px;
+}
+
+.modal-selected-name {
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+
+.modal-selected-precio {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem;
+  color: var(--dorado);
+}
+
+.btn-checkout {
+  width: 100%;
+  background: var(--dorado);
+  color: var(--negro);
+  border: none;
+  padding: 1rem;
+  border-radius: 50px;
+  font-family: 'Barlow', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 1.2rem;
+}
+
+.btn-checkout:hover { background: var(--dorado-claro); }
+
+.stripe-note {
+  text-align: center;
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.3);
+  margin-top: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+/* ── ANIMACIONES ENTRADA ── */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(24px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.hero-content > * { animation: fadeUp 0.7s ease both; }
+.hero-content h1 { animation-delay: 0.1s; }
+.hero-content p  { animation-delay: 0.25s; }
+.hero-content .hero-btns { animation-delay: 0.4s; }
+
+.hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 960px) {
+  nav ul { display: none; }
+  nav { padding: 1.2rem 5%; }
+  .nosotros { grid-template-columns: 1fr; }
+  .nosotros-foto { height: 320px; }
+  .instalaciones-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .inst-card.grande { grid-row: auto; }
+  .tarifas-grid, .tarifas-grid-2 { grid-template-columns: 1fr 1fr; }
+  .contacto { grid-template-columns: 1fr; gap: 3rem; }
+  footer { flex-direction: column; text-align: center; }
+  .footer-links { justify-content: center; }
+  .footer-social { justify-content: center; }
+}
+
+@media (max-width: 600px) {
+  .tarifas-grid, .tarifas-grid-2 { grid-template-columns: 1fr; }
+  .instalaciones-grid { grid-template-columns: 1fr; }
+  .hero-content { padding-bottom: 5rem; }
+}
+
+/* ── HORARIOS ── */
+.horarios {
+  padding: 6rem 5%;
+  background: var(--negro2);
+}
+
+.horarios-header {
+  margin-bottom: 3rem;
+}
+
+.horarios-header h2 {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  text-transform: uppercase;
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+}
+
+.horarios-header h2 em {
+  color: var(--dorado);
+  font-style: italic;
+}
+
+.horarios-header p {
+  font-size: 0.85rem;
+  color: var(--gris);
+  letter-spacing: 1px;
+}
+
+.horarios-tabla-wrap {
+  overflow-x: auto;
+  border: 1px solid rgba(201,149,42,0.15);
+  border-radius: 4px;
+  margin-bottom: 1.5rem;
+}
+
+.horarios-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+  font-size: 0.82rem;
+}
+
+.horarios-tabla thead tr {
+  background: var(--dorado);
+}
+
+.horarios-tabla th {
+  color: var(--negro);
+  font-family: 'Barlow', sans-serif;
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 0.85rem 1rem;
+  text-align: center;
+}
+
+.horarios-tabla th.th-hora {
+  text-align: left;
+  width: 110px;
+}
+
+.horarios-tabla tbody tr {
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  transition: background 0.2s;
+}
+
+.horarios-tabla tbody tr:hover {
+  background: rgba(255,255,255,0.03);
+}
+
+.td-hora {
+  padding: 0.9rem 1rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--dorado);
+  white-space: nowrap;
+  letter-spacing: 0.5px;
+  background: rgba(201,149,42,0.05);
+  border-right: 1px solid rgba(201,149,42,0.15);
+}
+
+.clase {
+  padding: 0.9rem 0.7rem;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.3px;
+  line-height: 1.3;
+  border-right: 1px solid rgba(255,255,255,0.04);
+  text-transform: uppercase;
+}
+
+.clase.pilates  { color: #8CC8A0; }
+.clase.ciclo    { color: rgba(255,255,255,0.45); }
+.clase.taekwondo{ color: #E8956D; }
+.clase.boxeo    { color: #D06E6E; }
+.clase.fitpump  { color: #7EB8D4; }
+.clase.multi    { color: #C9B46A; }
+
+.horarios-nota {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.35);
+  text-align: center;
+  letter-spacing: 1px;
+  padding: 0.5rem 0 1.5rem;
+  font-style: italic;
+}
+
+.horarios-leyenda {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding-top: 0.5rem;
+}
+
+.leyenda-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--gris);
+  letter-spacing: 0.5px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.dot.pilates   { background: #8CC8A0; }
+.dot.ciclo     { background: rgba(255,255,255,0.3); }
+.dot.taekwondo { background: #E8956D; }
+.dot.boxeo     { background: #D06E6E; }
+.dot.fitpump   { background: #7EB8D4; }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" style="text-decoration:none;display:flex;align-items:center">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 75" height="46" style="display:block">
+      <text style="font-family:Arial Black,Impact,sans-serif;font-weight:900;font-style:italic;font-size:62px;fill:#DCAB30" x="2" y="60">KG</text>
+      <text style="font-family:Arial Black,Impact,sans-serif;font-weight:900;font-style:italic;font-size:56px;fill:#FFFFFF" x="118" y="60">fit</text>
+      <text style="font-family:Arial,sans-serif;font-weight:700;font-size:10px;fill:#DCAB30;letter-spacing:3px" x="28" y="74">CLUB DEPORTIVO</text>
+    </svg>
+  </a>
+  <ul>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#instalaciones">Info</a></li>
+    <li><a href="#horarios">Horarios</a></li>
+    <li><a href="#tarifas">Tarifas</a></li>
+  </ul>
+  <a href="#tarifas" class="nav-pill">Prueba nuestro método</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-img"></div>
+  <div class="hero-content">
+    <h1>El gimnasio donde empiezas <em>y no abandonas</em></h1>
+    <p>Entrena, mejora y siéntete acompañado desde el primer día.</p>
+    <div class="hero-btns">
+      <a href="#tarifas" class="btn-pill">¡Quiero empezar!</a>
+    </div>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section class="nosotros" id="nosotros">
+  <div class="nosotros-texto">
+    <div class="label-dorado">Nosotros</div>
+    <h2>Aquí no vienes solo a entrenar,<br><em>vienes a avanzar</em></h2>
+    <p>Sabemos que apuntarte a un gimnasio es fácil. Lo difícil es mantener la constancia. Por eso en KG Fit hacemos algo diferente:</p>
+    <ul class="nosotros-lista">
+      <li>Rutinas adaptadas a ti</li>
+      <li>Seguimiento personalizado</li>
+      <li>Profesionales que te escuchan</li>
+      <li>Un ambiente cercano, sin sentirte uno más</li>
+    </ul>
+    <a href="#" class="btn-video">
+      <div class="play-icon">▶</div>
+      Descubre KGfit en este vídeo resumen
+    </a>
+  </div>
+  <div class="nosotros-foto">
+    <div class="nosotros-foto-img"></div>
+    <div class="nosotros-deco"></div>
+    <div class="nosotros-deco2"></div>
+  </div>
+</section>
+
+<!-- INSTALACIONES -->
+<section class="instalaciones" id="instalaciones">
+  <div class="instalaciones-header">
+    <div>
+      <div class="label-dorado">Instalaciones</div>
+      <h2>Todo lo que necesitas,<br>en un solo espacio</h2>
+    </div>
+    <a href="#contacto" class="btn-pill-outline">Ver todas las instalaciones</a>
+  </div>
+  <div class="instalaciones-grid">
+    <div class="inst-card grande">
+      <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=900&q=80" alt="Sala de fitness KG Fit">
+      <div class="inst-label">Sala de Fitness</div>
+    </div>
+    <div class="inst-card">
+      <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=700&q=80" alt="Piscina KG Fit">
+      <div class="inst-label">Piscina Climatizada</div>
+    </div>
+    <div class="inst-card">
+      <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=700&q=80" alt="Clases colectivas KG Fit">
+      <div class="inst-label">Clases Colectivas</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- HORARIOS -->
+<section class="horarios" id="horarios">
+  <div class="horarios-header">
+    <div class="label-dorado">Clases colectivas</div>
+    <h2>Horarios <em>semanales</em></h2>
+    <p>Lunes a viernes · Mínimo 3 personas por clase · Todas incluidas en tu tarifa</p>
+  </div>
+
+  <div class="horarios-tabla-wrap">
+    <table class="horarios-tabla">
+      <thead>
+        <tr>
+          <th class="th-hora">Hora</th>
+          <th>Lunes</th>
+          <th>Martes</th>
+          <th>Miércoles</th>
+          <th>Jueves</th>
+          <th>Viernes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="td-hora">9:30 – 10:25</td>
+          <td class="clase pilates">Pilates</td>
+          <td class="clase ciclo">Ciclo Indoor Virtual</td>
+          <td class="clase pilates">Pilates Fitball</td>
+          <td class="clase ciclo">Ciclo Indoor Virtual</td>
+          <td class="clase ciclo">Ciclo Indoor Virtual</td>
+        </tr>
+        <tr>
+          <td class="td-hora">17:00 – 17:55</td>
+          <td class="clase taekwondo">Taekwondo Infantil</td>
+          <td class="clase ciclo">Ciclo Indoor Virtual</td>
+          <td class="clase taekwondo">Taekwondo Infantil</td>
+          <td class="clase ciclo">Ciclo Indoor Virtual</td>
+          <td class="clase ciclo">Ciclo Indoor Virtual</td>
+        </tr>
+        <tr>
+          <td class="td-hora">18:00 – 18:55</td>
+          <td class="clase taekwondo">Taekwondo Infantil</td>
+          <td class="clase ciclo">Ciclo Indoor Virtual</td>
+          <td class="clase taekwondo">Taekwondo Infantil</td>
+          <td class="clase ciclo">Ciclo Indoor Virtual</td>
+          <td class="clase taekwondo">Taekwondo Infantil</td>
+        </tr>
+        <tr>
+          <td class="td-hora">18:30 – 19:25</td>
+          <td class="clase ciclo">Ciclo Indoor Virtual</td>
+          <td class="clase pilates">Pilates Cilindros</td>
+          <td class="clase ciclo">Ciclo Indoor Virtual</td>
+          <td class="clase pilates">Pilates Aros</td>
+          <td class="clase ciclo">Ciclo Indoor Virtual</td>
+        </tr>
+        <tr>
+          <td class="td-hora">19:00 – 19:55</td>
+          <td class="clase multi">Pilates / Ciclo Indoor</td>
+          <td class="clase ciclo">Ciclo Indoor</td>
+          <td class="clase multi">Pilates Fitball / Ciclo Indoor</td>
+          <td class="clase ciclo">Ciclo Indoor Virtual</td>
+          <td class="clase ciclo">Ciclo Indoor Virtual</td>
+        </tr>
+        <tr>
+          <td class="td-hora">19:30 – 20:25</td>
+          <td class="clase ciclo">Ciclo Indoor Virtual</td>
+          <td class="clase taekwondo">Taekwondo Cadetes</td>
+          <td class="clase ciclo">Ciclo Indoor Virtual</td>
+          <td class="clase taekwondo">Taekwondo Cadetes</td>
+          <td class="clase ciclo">Ciclo Indoor Virtual</td>
+        </tr>
+        <tr>
+          <td class="td-hora">20:10 – 21:00</td>
+          <td class="clase taekwondo">Taekwondo Senior</td>
+          <td class="clase ciclo">Ciclo Indoor Virtual</td>
+          <td class="clase boxeo">Boxeo</td>
+          <td class="clase ciclo">Ciclo Indoor Virtual</td>
+          <td class="clase ciclo">Ciclo Indoor Virtual</td>
+        </tr>
+        <tr>
+          <td class="td-hora">20:10 – 21:00</td>
+          <td class="clase fitpump">Fitpump</td>
+          <td class="clase ciclo">Ciclo Indoor Virtual</td>
+          <td class="clase fitpump">Fitpump</td>
+          <td class="clase fitpump">Fitpump</td>
+          <td class="clase ciclo">Ciclo Indoor Virtual</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="horarios-nota">
+    ★ Las clases dirigidas se impartirán con un mínimo de 3 personas
+  </div>
+
+  <div class="horarios-leyenda">
+    <div class="leyenda-item"><span class="dot pilates"></span>Pilates / Fitball / Aros</div>
+    <div class="leyenda-item"><span class="dot ciclo"></span>Ciclo Indoor</div>
+    <div class="leyenda-item"><span class="dot taekwondo"></span>Taekwondo</div>
+    <div class="leyenda-item"><span class="dot boxeo"></span>Boxeo</div>
+    <div class="leyenda-item"><span class="dot fitpump"></span>Fitpump</div>
+  </div>
+</section>
+
+<!-- POR QUÉ -->
+<section class="porque" id="porque">
+  <div class="porque-bg"></div>
+  <div class="porque-content">
+    <div class="label-dorado">¿Por qué KGfit?</div>
+    <h2>Porque no somos<br><em>una cadena más.</em></h2>
+    <ul class="porque-lista">
+      <li>Estamos en el centro de Osuna.</li>
+      <li>Renovamos constantemente nuestras máquinas.</li>
+      <li>Apostamos por la calidad sin subir precios.</li>
+      <li>Te conocemos por tu nombre, no por tu número.</li>
+      <li>Y sobre todo, no te dejamos solo en el proceso.</li>
+    </ul>
+    <a href="#tarifas" class="btn-pill">Reserva tu clase gratuita</a>
+  </div>
+</section>
+
+<!-- TARIFAS -->
+<section class="tarifas" id="tarifas">
+  <div class="tarifas-header">
+    <div class="label-dorado">Precios</div>
+    <h2>Elige tu plan y<br>empieza hoy</h2>
+    <p>Todas las tarifas incluyen acceso a todas las clases colectivas. Tarjeta de acceso: 6€ (única vez).</p>
+  </div>
+
+  <div class="tarifas-grid">
+    <!-- ANUAL -->
+    <div class="tarifa-card destacada">
+      <div class="tarifa-top-badge">★ Más popular</div>
+      <div class="tarifa-tipo" style="margin-top:1.5rem">Piscina + Gimnasio</div>
+      <div class="tarifa-nombre">Anual</div>
+      <div class="precio-wrap">
+        <span class="precio-int">9</span><span class="precio-dec">,95</span><span class="precio-unit">/mes primer mes</span>
+      </div>
+      <div class="precio-sub">*29,95€/mes a partir del 2º mes</div>
+      <div class="tarifa-cond">12 meses mín. · Matrícula 25€</div>
+      <ul class="tarifa-feats">
+        <li>Piscina climatizada + Spa</li>
+        <li>Todas las clases colectivas</li>
+        <li>Sala de fitness última gen.</li>
+        <li>Prórroga automática 12 meses</li>
+      </ul>
+      <a href="#" class="btn-tarifa" onclick="event.preventDefault();abrirModal('Anual — Piscina + Gimnasio','9,95€','29,95€/mes · 12 meses mín. · Matrícula 25€')">Contratar ahora</a>
+    </div>
+
+    <!-- SEMESTRAL -->
+    <div class="tarifa-card">
+      <div class="tarifa-tipo">Piscina + Gimnasio</div>
+      <div class="tarifa-nombre">Semestral</div>
+      <div class="precio-wrap">
+        <span class="precio-int">9</span><span class="precio-dec">,95</span><span class="precio-unit">/mes primer mes</span>
+      </div>
+      <div class="precio-sub">*34,95€/mes a partir del 2º mes</div>
+      <div class="tarifa-cond">6 meses mín. · Matrícula 25€</div>
+      <ul class="tarifa-feats">
+        <li>Piscina climatizada + Spa</li>
+        <li>Todas las clases colectivas</li>
+        <li>Sala de fitness última gen.</li>
+        <li>Prórroga automática 6 meses</li>
+      </ul>
+      <a href="#" class="btn-tarifa" onclick="event.preventDefault();abrirModal('Semestral — Piscina + Gimnasio','9,95€','34,95€/mes · 6 meses mín. · Matrícula 25€')">Contratar ahora</a>
+    </div>
+
+    <!-- FAMILIAR -->
+    <div class="tarifa-card">
+      <div class="tarifa-tipo">Piscina + Gimnasio</div>
+      <div class="tarifa-nombre">Familiar</div>
+      <div class="precio-wrap">
+        <span class="precio-int">59</span><span class="precio-dec">,95</span><span class="precio-unit">/mes</span>
+      </div>
+      <div class="precio-sub">Padres + 2 hijos hasta 14 años · +10€/hijo adicional</div>
+      <div class="tarifa-cond">12 meses mín. · Matrícula 25€</div>
+      <ul class="tarifa-feats">
+        <li>Piscina climatizada + Spa</li>
+        <li>Todas las clases colectivas</li>
+        <li>Sala de fitness última gen.</li>
+        <li>Prórroga automática 12 meses</li>
+      </ul>
+      <a href="#" class="btn-tarifa" onclick="event.preventDefault();abrirModal('Familiar — Piscina + Gimnasio','59,95€/mes','12 meses mín. · Matrícula 25€')">Contratar ahora</a>
+    </div>
+  </div>
+
+  <div class="tarifas-grid-2" style="margin-top:1rem">
+    <!-- TRIMESTRAL -->
+    <div class="tarifa-card">
+      <div class="tarifa-tipo">Piscina + Gimnasio</div>
+      <div class="tarifa-nombre">Trimestral</div>
+      <div class="precio-wrap">
+        <span class="precio-int">39</span><span class="precio-dec">,95</span><span class="precio-unit">/mes</span>
+      </div>
+      <div class="precio-sub">&nbsp;</div>
+      <div class="tarifa-cond">3 meses mín. · Matrícula 25€</div>
+      <ul class="tarifa-feats">
+        <li>Piscina climatizada + Spa</li>
+        <li>Todas las clases colectivas</li>
+        <li>Sala de fitness última gen.</li>
+        <li>Prórroga automática 3 meses</li>
+      </ul>
+      <a href="#" class="btn-tarifa" onclick="event.preventDefault();abrirModal('Trimestral — Piscina + Gimnasio','39,95€/mes','3 meses mín. · Matrícula 25€')">Contratar ahora</a>
+    </div>
+
+    <!-- MENSUAL GYM -->
+    <div class="tarifa-card">
+      <div class="tarifa-tipo">Solo Gimnasio</div>
+      <div class="tarifa-nombre">Mensual Gym</div>
+      <div class="precio-wrap">
+        <span class="precio-int">36</span><span class="precio-dec">,50</span><span class="precio-unit">/mes</span>
+      </div>
+      <div class="precio-sub">*39,50€ el primer mes · Matrícula gratis</div>
+      <div class="tarifa-cond">Sin permanencia</div>
+      <ul class="tarifa-feats">
+        <li>Sala de fitness última gen.</li>
+        <li>Todas las clases colectivas</li>
+        <li>Matrícula gratuita</li>
+        <li>No incluye piscina ni spa</li>
+      </ul>
+      <a href="#" class="btn-tarifa" onclick="event.preventDefault();abrirModal('Mensual — Solo Gimnasio','36,50€/mes','Sin permanencia · Matrícula gratis')">Contratar ahora</a>
+    </div>
+
+    <!-- MENSUAL COMPLETO -->
+    <div class="tarifa-card">
+      <div class="tarifa-tipo">Piscina + Gimnasio</div>
+      <div class="tarifa-nombre">Mensual Completo</div>
+      <div class="precio-wrap">
+        <span class="precio-int">47</span><span class="precio-dec">,50</span><span class="precio-unit">/mes</span>
+      </div>
+      <div class="precio-sub">49€/mes pagando en efectivo · Matrícula gratis</div>
+      <div class="tarifa-cond">Sin permanencia</div>
+      <ul class="tarifa-feats">
+        <li>Piscina climatizada + Spa</li>
+        <li>Todas las clases colectivas</li>
+        <li>Sala de fitness última gen.</li>
+        <li>Matrícula gratuita</li>
+      </ul>
+      <a href="#" class="btn-tarifa" onclick="event.preventDefault();abrirModal('Mensual — Piscina + Gimnasio','47,50€/mes','Sin permanencia · Matrícula gratis')">Contratar ahora</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQs -->
+<div class="faqs-wrap">
+  <section class="faqs">
+    <div class="label-dorado">FAQs</div>
+    <h2>¿Tienes dudas?<br>Las resolvemos</h2>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        ¿Puedo probar el gimnasio antes de apuntarme?
+        <span class="faq-arrow">›</span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">Sí. Ofrecemos una clase de prueba gratuita para que conozcas las instalaciones y el ambiente sin ningún compromiso. Contáctanos y lo gestionamos.</div></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        ¿Qué pasa si quiero cancelar mi suscripción antes de que termine la permanencia?
+        <span class="faq-arrow">›</span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">Las tarifas con permanencia tienen un compromiso mínimo de meses indicado. Si necesitas cancelar antes, habla con nosotros directamente — siempre buscamos la mejor solución para el socio.</div></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        ¿Incluye mi tarifa todas las clases y la piscina?
+        <span class="faq-arrow">›</span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">Todas las tarifas de Piscina + Gimnasio incluyen acceso ilimitado a la piscina climatizada, spa y todas las clases colectivas. La tarifa de Solo Gimnasio incluye las clases pero no la piscina.</div></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        ¿Qué es la tarjeta de acceso?
+        <span class="faq-arrow">›</span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">Es una tarjeta personal que te da acceso a las instalaciones. Se abona una única vez al inicio (6€) y es tuya para siempre mientras seas socio.</div></div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        ¿Hay clases para niños?
+        <span class="faq-arrow">›</span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">Sí. Tenemos Taekwondo School para niños desde 4 años. Es una actividad ideal para el desarrollo físico, mental y de valores en los más pequeños.</div></div>
+    </div>
+
+    <div class="faq-cta">
+      <a href="#contacto" class="btn-pill">Ver más preguntas frecuentes</a>
+    </div>
+  </section>
+</div>
+
+<!-- CONTACTO -->
+<section class="contacto" id="contacto">
+  <div class="contacto-info">
+    <div class="label-dorado">Contacto</div>
+    <h2>¿Tienes alguna pregunta?</h2>
+    <p>Estamos en el centro de Osuna. Ven a conocer las instalaciones sin compromiso o escríbenos y te respondemos en menos de 24h.</p>
+    <div class="datos-lista">
+      <div class="dato-row">
+        <div class="dato-ico">📍</div>
+        <div class="dato-info">
+          <strong>Dirección</strong>
+          <span>C/ Sosa Nº6, Osuna, Sevilla</span>
+        </div>
+      </div>
+      <div class="dato-row">
+        <div class="dato-ico">📞</div>
+        <div class="dato-info">
+          <strong>Teléfono</strong>
+          <span>675 62 33 83</span>
+        </div>
+      </div>
+      <div class="dato-row">
+        <div class="dato-ico">📸</div>
+        <div class="dato-info">
+          <strong>Instagram</strong>
+          <span>@kgfitosuna</span>
+        </div>
+      </div>
+      <div class="dato-row">
+        <div class="dato-ico">✉️</div>
+        <div class="dato-info">
+          <strong>Email</strong>
+          <span>kgfitosuna@gmail.com</span>
+        </div>
+      </div>
+      <div class="dato-row">
+        <div class="dato-ico">🌐</div>
+        <div class="dato-info">
+          <strong>Web</strong>
+          <span>kgfit.es</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <form onsubmit="enviarForm(event)">
+    <div class="form-field">
+      <label>Nombre completo</label>
+      <input type="text" placeholder="Tu nombre" required>
+    </div>
+    <div class="form-field">
+      <label>Email</label>
+      <input type="email" placeholder="tu@email.com" required>
+    </div>
+    <div class="form-field">
+      <label>Teléfono</label>
+      <input type="tel" placeholder="600 000 000">
+    </div>
+    <div class="form-field">
+      <label>Tarifa de interés</label>
+      <select>
+        <option value="">Selecciona una opción</option>
+        <option>Anual — Piscina + Gimnasio (desde 9,95€/mes)</option>
+        <option>Semestral — Piscina + Gimnasio (desde 9,95€/mes)</option>
+        <option>Familiar — Piscina + Gimnasio (59,95€/mes)</option>
+        <option>Trimestral — Piscina + Gimnasio (39,95€/mes)</option>
+        <option>Mensual — Solo Gimnasio (36,50€/mes)</option>
+        <option>Mensual — Piscina + Gimnasio (47,50€/mes)</option>
+      </select>
+    </div>
+    <div class="form-field">
+      <label>Mensaje</label>
+      <textarea placeholder="¿En qué podemos ayudarte?"></textarea>
+    </div>
+    <button type="submit" class="btn-pill" style="width:100%;text-align:center;font-size:0.9rem;">Enviar mensaje</button>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" style="text-decoration:none">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 75" height="38" style="display:block">
+      <text style="font-family:Arial Black,Impact,sans-serif;font-weight:900;font-style:italic;font-size:62px;fill:#DCAB30" x="2" y="60">KG</text>
+      <text style="font-family:Arial Black,Impact,sans-serif;font-weight:900;font-style:italic;font-size:56px;fill:#FFFFFF" x="118" y="60">fit</text>
+      <text style="font-family:Arial,sans-serif;font-weight:700;font-size:10px;fill:#DCAB30;letter-spacing:3px" x="28" y="74">CLUB DEPORTIVO</text>
+    </svg>
+  </a>
+  <ul class="footer-links">
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#instalaciones">Instalaciones</a></li>
+    <li><a href="#tarifas">Tarifas</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="https://peperodriguezangulo-gif.github.io/kgfit-privacy/" target="_blank">Privacidad</a></li>
+  </ul>
+  <div class="footer-social">
+    <a href="https://instagram.com/kgfitosuna" class="social-ico" target="_blank">📸</a>
+    <a href="https://facebook.com/kgfit" class="social-ico" target="_blank">f</a>
+  </div>
+  <div class="footer-copy">© 2026 KG Fit Osuna · C/ Sosa Nº6, Osuna, Sevilla</div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="cerrarModal()">✕</button>
+    <div class="label-dorado">Contratar tarifa</div>
+    <h2>¡Empecemos!</h2>
+    <p style="color:var(--gris);font-size:0.85rem;margin-top:0.3rem">Rellena tus datos y te contactamos en menos de 24h.</p>
+
+    <div class="modal-selected">
+      <div>
+        <div style="font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--dorado);margin-bottom:0.2rem">Tarifa seleccionada</div>
+        <div class="modal-selected-name" id="m-nombre">—</div>
+        <div style="font-size:0.75rem;color:rgba(255,255,255,0.3);margin-top:0.2rem" id="m-cond">—</div>
+      </div>
+      <div class="modal-selected-precio" id="m-precio">—</div>
+    </div>
+
+    <div class="form-field">
+      <label>Nombre completo</label>
+      <input type="text" id="m-name" placeholder="Tu nombre completo">
+    </div>
+    <div class="form-field">
+      <label>Email</label>
+      <input type="email" id="m-email" placeholder="tu@email.com">
+    </div>
+    <div class="form-field">
+      <label>Teléfono</label>
+      <input type="tel" id="m-tel" placeholder="600 000 000">
+    </div>
+    <div class="form-field">
+      <label>DNI / NIE</label>
+      <input type="text" id="m-dni" placeholder="00000000A">
+    </div>
+
+    <div style="background:rgba(201,149,42,0.05);border:1px solid rgba(201,149,42,0.1);padding:0.9rem 1.1rem;border-radius:4px;font-size:0.8rem;color:rgba(255,255,255,0.4);line-height:1.6;margin-top:0.5rem">
+      Nuestro equipo te contactará en menos de 24h para completar la alta y configurar el pago mensual seguro con <strong style="color:var(--dorado)">Stripe</strong>.
+    </div>
+
+    <button class="btn-checkout" onclick="enviarSolicitud()">Solicitar contratación →</button>
+    <div class="stripe-note">🔒 Pago seguro · Datos protegidos · Stripe</div>
+  </div>
+</div>
+
+<script>
+// Nav scroll
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// FAQ acordeón
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// Modal
+function abrirModal(nombre, precio, cond) {
+  document.getElementById('m-nombre').textContent = nombre;
+  document.getElementById('m-precio').textContent = precio;
+  document.getElementById('m-cond').textContent = cond;
+  document.getElementById('modal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function cerrarModal() {
+  document.getElementById('modal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('modal').addEventListener('click', e => {
+  if (e.target === document.getElementById('modal')) cerrarModal();
+});
+
+function enviarSolicitud() {
+  const nombre = document.getElementById('m-name').value;
+  const email = document.getElementById('m-email').value;
+  const tel = document.getElementById('m-tel').value;
+  if (!nombre || !email || !tel) {
+    alert('Por favor rellena nombre, email y teléfono.');
+    return;
+  }
+  alert(`¡Genial, ${nombre}! Hemos recibido tu solicitud. Te contactamos en ${email} en menos de 24 horas. 💪`);
+  cerrarModal();
+}
+
+function enviarForm(e) {
+  e.preventDefault();
+  alert('¡Mensaje enviado! Te respondemos en menos de 24 horas.');
+  e.target.reset();
+}
+</script>
+</body>
+</html>
